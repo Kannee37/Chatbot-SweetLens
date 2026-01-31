@@ -1,0 +1,8 @@
+Hướng dẫn sử dụng máy tại SweetLens:
+1. Chọn chủ đề và khung hình
+2. Máy sẽ đếm ngược 10 giây trước khi chụp ảnh.
+3. Bạn có thể chụp 3-4 kiểu tùy theo khung ảnh đã chọn
+4. Sau khi chụp, ảnh sẽ hiển thị để bạn chỉnh sửa, thêm sticker, background AI hoặc các dịch vụ có sẵn của photobooth.
+5. Bạn có thể chọn lại khung ảnh.
+6. Quét mã QR để tải ngay ảnh về máy hoặc chọn in mã QR lên ảnh để tải về sau đó.
+7. Ảnh sẽ được in trong 10-15 giây sau khi gửi yêu cầu.

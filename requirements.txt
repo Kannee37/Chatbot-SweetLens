@@ -1,0 +1,12 @@
+langchain-community==0.3.31
+langchain-core
+langchain-text-splitters
+langchain-chroma==0.2.6
+chromadb
+langchain-huggingface==0.3.1
+transformers==4.57.1
+flask
+flask-cors
+torch
+sentence-transformers
+mysql-connector-python

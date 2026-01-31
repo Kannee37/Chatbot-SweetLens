@@ -1,0 +1,9 @@
+SweetLens có 3 chi nhánh:
+1. SweetLens Quận 1:
+- Địa chỉ: 123 Đường Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM
+
+2. SweetLens Quận 7
+- Địa chỉ: 456 Đường Nguyễn Thị Thập, Phường Tân Phú, Quận 7, TP.HCM
+
+3. SweetLens Đà Nẵng
+- Địa chỉ: 789 Đường Bạch Đằng, Quận Hải Châu, Đà Nẵng

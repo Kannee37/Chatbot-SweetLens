@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>SweetLens Chatbot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 100%;
+      max-width: 800px;
+      height: 90vh;
+      background: #020617;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      border: 1px solid #1f2937;
+    }
+    .chat-header {
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1f2937;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .chat-header span {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+      margin-bottom: 8px;
+    }
+    .msg {
+      margin-bottom: 10px;
+      max-width: 80%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      margin-left: auto;
+      background: #4f46e5;
+      color: white;
+      border-bottom-right-radius: 2px;
+    }
+    .msg.bot {
+      margin-right: auto;
+      background: #111827;
+      border-bottom-left-radius: 2px;
+      border: 1px solid #1f2937;
+    }
+    .input-area {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #1f2937;
+      padding-top: 8px;
+    }
+    textarea {
+      flex: 1;
+      resize: none;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: #e5e7eb;
+      padding: 8px;
+      font-size: 14px;
+      min-height: 50px;
+      max-height: 100px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    button {
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .status {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <h1>SweetLens Chatbot</h1>
+      <span>Backend: Flask @ /chat</span>
+    </div>
+
+    <div id="messages" class="chat-messages"></div>
+
+    <div class="input-area">
+      <textarea id="question" placeholder="Nhập câu hỏi cho SweetLens… (Enter để gửi, Shift+Enter xuống dòng)"></textarea>
+      <button id="sendBtn" onclick="sendMessage()">Gửi</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const inputEl = document.getElementById("question");
+    const statusEl = document.getElementById("status");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function appendMessage(text, role) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const question = inputEl.value.trim();
+      if (!question) return;
+
+      appendMessage(question, "user");
+      inputEl.value = "";
+      inputEl.focus();
+      sendBtn.disabled = true;
+      statusEl.textContent = "Đang trả lời…";
+
+      const t0 = performance.now();  // bắt đầu đếm
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+
+        const data = await res.json();
+        appendMessage(data.answer || "(Không nhận được câu trả lời)", "bot");
+      } catch (err) {
+        console.error(err);
+        appendMessage("Có lỗi khi gọi API backend.", "bot");
+      } finally {
+        sendBtn.disabled = false;
+        statusEl.textContent = "";
+      }
+    }
+
+    // Enter để gửi, Shift+Enter để xuống dòng
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
