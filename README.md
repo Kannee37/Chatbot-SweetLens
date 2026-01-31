@@ -27,4 +27,4 @@ Chatbot có thể trả lời đúng theo phong cách mong muốn. Câu trả l�
 	.\llama-server.exe --model sweetlens_Q4_K_M.gguf --port 8000 --threads 6 --ctx-size 4096
 
 3. (terminal 2) python chatbot.py
-4. (terminla 3) .\cloudflared.exe tunnel --url http://localhost:5000
+4. (terminal 3) .\cloudflared.exe tunnel --url http://localhost:5000
